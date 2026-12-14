@@ -6,8 +6,15 @@
 <title>Twinq — Gizlilik Politikası</title>
 <meta name="description" content="Twinq Gizlilik Politikası: hangi verilerin işlendiği, nasıl saklandığı ve nasıl silebileceğiniz.">
 <link rel="canonical" href="https://twinq.app/gizlilik.html">
+<link rel="alternate" hreflang="tr" href="https://twinq.app/gizlilik.html">
+<link rel="alternate" hreflang="en" href="https://twinq.app/en/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://twinq.app/gizlilik.html">
 <link rel="icon" href="favicon.png">
 <style>
+  .lang { position: absolute; top: 20px; right: 20px; font-size: 15px; font-weight: 700; color: #A895B4; }
+  .lang a { font-weight: 800; }
+  .lang [aria-current] { color: #FBF4EC; }
+  main { position: relative; }
   body { margin: 0; background: #160E1C; color: #FBF4EC; font: 18px/1.6 "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 24px 20px 64px; }
   h1 { font-size: 30px; line-height: 1.25; margin: 8px 0 4px; }
@@ -24,9 +31,10 @@
 </head>
 <body>
 <main>
+<div class="lang" aria-label="Dil / Language"><span aria-current="page">TR</span> | <a href="en/privacy.html" hreflang="en" lang="en">EN</a></div>
 <header><img src="favicon.png" alt=""><strong>Twinq</strong></header>
 <h1>Twinq — Gizlilik Politikası</h1>
-<p>Son güncelleme: 5 Aralık 2026</p>
+<p>Son güncelleme: 14 Aralık 2026</p>
 <p>Bu politika, Twinq mobil uygulamasının (&quot;Uygulama&quot;) hangi verileri topladığını, neden topladığını ve bu verilerle ilgili haklarınızı açıklar. Veri sorumlusu: <strong>Yusuf Kadir Güngör</strong> (&quot;biz&quot;). İletişim: <strong>destek@twinq.app</strong></p>
 <p>Kısaca: Uygulama <strong>e-posta, telefon numarası, konum, rehber veya fotoğraf istemez.</strong> İsterseniz yalnızca bir ad (takma ad da olur) yazabilirsiniz; zorunlu değildir. Reklam ve kullanıcı takibi yapmaz, analiz aracı kullanmaz. Kayıt veya giriş yoktur.</p>
 <h2>1. Topladığımız veriler</h2>
@@ -53,20 +61,23 @@
 <p>Premium, eşleştiğiniz partnerinizle paylaşılır: biriniz alınca ikinizde de açılır. Bunun için RevenueCat satın alma, yenileme, iptal ve süre bitimi olaylarını sunucumuza bildirir ve sunucuda <strong>premium durumunuz</strong> (ürün adı ve premium'un bitiş tarihi) saklanır. Partneriniz bu bilgilerden yalnızca &quot;premium açık mı&quot; (evet/hayır) bilgisini görür; ürün, tarih, fiyat veya ödeme bilgisi görmez. Eşleşme bitince premium yalnızca satın alan kişide kalır. Premium durumu ayrıca telefonunuzda saklanır.</p>
 <h3>1.6. Bildirim adresi (yalnızca bildirimler açıksa)</h3>
 <p>&quot;Partnerin cevapladı&quot; bildirimi açıksa, telefonunuzun bildirim adresi (Expo push token) sunucuda saklanır ve bildirim Expo'nun bildirim servisi üzerinden gönderilir. Bildirimler kapalıyken bu adres toplanmaz.</p>
-<h3>1.7. Teknik kayıtlar</h3>
+<h3>1.7. Saat dilimi</h3>
+<p>Uygulama, günün sorusunun ve serinin hangi anda değişeceğini belirlemek için <strong>saat dilimi adını</strong> (ör. <code>Europe/Istanbul</code>) kullanır. Partnerinizle eşleştiyseniz bu ad, çiftin günü aynı anda değişsin diye sunucuda eşleşme kaydınızda saklanır; yalnızca ikiniz için geçerlidir. Konumunuz veya adresiniz saklanmaz; yalnızca bu ad tutulur. Hatırlatma saatini telefonunuz yerel saatte hesaplar. Eşleşme bitince veya <strong>Ayarlar &gt; Verilerimi sil</strong> dediğinizde bu bilgi sunucudan silinir.</p>
+<h3>1.8. Teknik kayıtlar</h3>
 <p>Sunucu sağlayıcımız, hizmetin güvenli çalışması için bağlantı sırasında IP adresi ve zaman gibi standart teknik kayıtları kısa süreliğine tutabilir. Bu kayıtları sizi tanımak için kullanmayız.</p>
 <h2>2. Verileri neden işliyoruz?</h2>
 <ul>
   <li>Günün sorusunu, cevapları ve seriyi göstermek (sözleşmenin ifası),</li>
   <li>İki telefonu eşleştirmek ve cevapları yalnızca partnerinize göstermek,</li>
   <li>Premium özellikleri açmak, premium'u eşleştiğiniz partnerinizle paylaşmak ve satın alımları geri yüklemek,</li>
+  <li>Çiftin gününü aynı anda değiştirmek (saat dilimi adı),</li>
   <li>Kötüye kullanımı (ör. kod tahmini) önlemek ve hizmetin güvenliğini sağlamak (meşru menfaat).</li>
 </ul>
 <p>Verilerinizi <strong>satmayız, reklam için kullanmayız ve üçüncü kişilerle pazarlama amacıyla paylaşmayız.</strong></p>
 <h2>3. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
 <p>Verileriniz yalnızca hizmeti sunmak için aşağıdaki sağlayıcılarda işlenir:</p>
 <ul>
-  <li><strong>Supabase</strong> — sunucu ve veritabanı (anonim kimlik, eşleşme, cevaplar, isteğe bağlı ad, premium durumu),</li>
+  <li><strong>Supabase</strong> — sunucu ve veritabanı (anonim kimlik, eşleşme, saat dilimi adı, cevaplar, isteğe bağlı ad, premium durumu),</li>
   <li><strong>RevenueCat</strong> — satın alma kayıtları ve premium durumu (anonim kimliğinizle),</li>
   <li><strong>Apple / Google</strong> — uygulama mağazası ve ödeme,</li>
   <li><strong>Expo</strong> — yalnızca bildirimler açıksa bildirim gönderimi.</li>
@@ -81,7 +92,7 @@
 <h2>5. Verilerinizi silme</h2>
 <p>Uygulamada <strong>Ayarlar &gt; Verilerimi sil</strong> dediğinizde:</p>
 <ul>
-  <li>Sunucudaki anonim kimliğiniz, eşleşmeniz (aktif ve geçmiş), cevaplarınız, adınız, ilişki seçiminiz, premium durumunuz, davet kodunuz, engel listeniz ve bildirim adresiniz <strong>kalıcı olarak silinir.</strong> (Satın alımınız mağaza hesabınızda kalır; &quot;Satın alımları geri yükle&quot; ile yeniden açabilirsiniz.)</li>
+  <li>Sunucudaki anonim kimliğiniz, eşleşmeniz (aktif ve geçmiş, saat dilimi adı dahil), cevaplarınız, adınız, ilişki seçiminiz, premium durumunuz, davet kodunuz, engel listeniz ve bildirim adresiniz <strong>kalıcı olarak silinir.</strong> (Satın alımınız mağaza hesabınızda kalır; &quot;Satın alımları geri yükle&quot; ile yeniden açabilirsiniz.)</li>
   <li>Ortak geçmiş tek kişiye ait olamayacağı için, eşleştiğiniz partnerin <strong>aynı eşleşmedeki</strong> cevapları da silinir ve eşleşmesi biter. Partnerinizin hesabı silinmez.</li>
   <li>Telefonunuzdaki cevaplar ve adlar da silinir.</li>
 </ul>
