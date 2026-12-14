@@ -36,7 +36,7 @@
 <h1>Twinq — Gizlilik Politikası</h1>
 <p>Son güncelleme: 14 Aralık 2026</p>
 <p>Bu politika, Twinq mobil uygulamasının (&quot;Uygulama&quot;) hangi verileri topladığını, neden topladığını ve bu verilerle ilgili haklarınızı açıklar. Veri sorumlusu: <strong>Yusuf Kadir Güngör</strong> (&quot;biz&quot;). İletişim: <strong>destek@twinq.app</strong></p>
-<p>Kısaca: Uygulama <strong>e-posta, telefon numarası, konum, rehber veya fotoğraf istemez.</strong> İsterseniz yalnızca bir ad (takma ad da olur) yazabilirsiniz; zorunlu değildir. Reklam ve kullanıcı takibi yapmaz, analiz aracı kullanmaz. Kayıt veya giriş yoktur.</p>
+<p>Kısaca: Uygulama <strong>e-posta, telefon numarası, konum, rehber veya fotoğraf istemez.</strong> İsterseniz yalnızca bir ad (takma ad da olur) yazabilirsiniz; zorunlu değildir. Reklam ve kullanıcı takibi yapmaz, üçüncü taraf analiz aracı kullanmaz. Yalnızca kimliğinizle bağlanmayan anonim kullanım sayıları toplar; bunu Ayarlar'dan kapatabilirsiniz (bkz. 1.9). Kayıt veya giriş yoktur.</p>
 <h2>1. Topladığımız veriler</h2>
 <h3>1.1. Anonim kimlik</h3>
 <p>Uygulama ilk açıldığında telefonunuz, sunucumuzda (Supabase) rastgele bir <strong>anonim kimlik</strong> (ör. <code>3f2a…</code> biçiminde bir kod) alır. Bu kimlik adınızla, e-postanızla veya telefon numaranızla ilişkili değildir. Eşleşmeyi ve cevaplarınızı doğru kişiye bağlamak için kullanılır.</p>
@@ -65,19 +65,24 @@
 <p>Uygulama, günün sorusunun ve serinin hangi anda değişeceğini belirlemek için <strong>saat dilimi adını</strong> (ör. <code>Europe/Istanbul</code>) kullanır. Partnerinizle eşleştiyseniz bu ad, çiftin günü aynı anda değişsin diye sunucuda eşleşme kaydınızda saklanır; yalnızca ikiniz için geçerlidir. Konumunuz veya adresiniz saklanmaz; yalnızca bu ad tutulur. Hatırlatma saatini telefonunuz yerel saatte hesaplar. Eşleşme bitince veya <strong>Ayarlar &gt; Verilerimi sil</strong> dediğinizde bu bilgi sunucudan silinir.</p>
 <h3>1.8. Teknik kayıtlar</h3>
 <p>Sunucu sağlayıcımız, hizmetin güvenli çalışması için bağlantı sırasında IP adresi ve zaman gibi standart teknik kayıtları kısa süreliğine tutabilir. Bu kayıtları sizi tanımak için kullanmayız.</p>
+<h3>1.9. Anonim kullanım sayıları</h3>
+<p>Uygulamanın nasıl kullanıldığını anlamak ve geliştirmek için, kendi sunucumuzda (Supabase) <strong>anonim olay sayıları</strong> tutarız. Üçüncü taraf analiz aracı (ör. Firebase, Mixpanel) kullanmayız. Toplanan olaylar: uygulama açıldı, tanıtım bitti, davet kodu oluşturuldu, bağlanma isteği gönderildi, eşleşildi, ilk soru cevaplandı, bugünün sorusu cevaplandı, &quot;Beni Ne Kadar Tanıyorsun?&quot; turu oynandı, günlük sınıra ulaşıldı, ödeme ekranı görüldü (nereden açıldığı), satın alma yapıldı (hangi paket), satın alımlar geri yüklendi, hatırlatma açıldı, paylaşım kartı paylaşıldı, &quot;Verilerimi sil&quot; kullanıldı.</p>
+<p>Her olayla birlikte yalnızca <strong>gün</strong> (saat yok), uygulama sürümü, platform (iOS/Android) ve uygulama dili (tr/en) kaydedilir. Olaylar <strong>anonim kimliğinizle, eşleşmenizle, cihazınızla veya IP adresinizle bağlanmaz</strong>; cevaplarınız, adınız veya yazdığınız hiçbir metin olaylara girmez. Olaylar birbirine de bağlanamaz, bu yüzden kimin ne yaptığı görülemez; yalnızca toplam sayılar görülür. Kötüye kullanımı önlemek için gönderim sınırı uygulanır; bunun için tutulan sayaç en fazla 2 dakika saklanır ve kimliğinizi açık olarak içermez.</p>
+<p>Bunu istemiyorsanız <strong>Ayarlar &gt; Anonim kullanım verisi gönder</strong> anahtarını kapatın; kapalıyken telefonunuzdan hiçbir olay gönderilmez. Bu seçim telefonunuzda saklanır.</p>
 <h2>2. Verileri neden işliyoruz?</h2>
 <ul>
   <li>Günün sorusunu, cevapları ve seriyi göstermek (sözleşmenin ifası),</li>
   <li>İki telefonu eşleştirmek ve cevapları yalnızca partnerinize göstermek,</li>
   <li>Premium özellikleri açmak, premium'u eşleştiğiniz partnerinizle paylaşmak ve satın alımları geri yüklemek,</li>
   <li>Çiftin gününü aynı anda değiştirmek (saat dilimi adı),</li>
+  <li>Uygulamayı geliştirmek için anonim kullanım sayılarını görmek (meşru menfaat; Ayarlar'dan kapatılabilir),</li>
   <li>Kötüye kullanımı (ör. kod tahmini) önlemek ve hizmetin güvenliğini sağlamak (meşru menfaat).</li>
 </ul>
 <p>Verilerinizi <strong>satmayız, reklam için kullanmayız ve üçüncü kişilerle pazarlama amacıyla paylaşmayız.</strong></p>
 <h2>3. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>
 <p>Verileriniz yalnızca hizmeti sunmak için aşağıdaki sağlayıcılarda işlenir:</p>
 <ul>
-  <li><strong>Supabase</strong> — sunucu ve veritabanı (anonim kimlik, eşleşme, saat dilimi adı, cevaplar, isteğe bağlı ad, premium durumu),</li>
+  <li><strong>Supabase</strong> — sunucu ve veritabanı (anonim kimlik, eşleşme, saat dilimi adı, cevaplar, isteğe bağlı ad, premium durumu, anonim kullanım sayıları),</li>
   <li><strong>RevenueCat</strong> — satın alma kayıtları ve premium durumu (anonim kimliğinizle),</li>
   <li><strong>Apple / Google</strong> — uygulama mağazası ve ödeme,</li>
   <li><strong>Expo</strong> — yalnızca bildirimler açıksa bildirim gönderimi.</li>
@@ -88,6 +93,7 @@
   <li>Telefondaki cevaplar, siz silene veya uygulamayı kaldırana kadar telefonunuzda kalır.</li>
   <li>Sunucudaki veriler, siz &quot;Verilerimi sil&quot; diyene kadar saklanır. Eşleşmeyi bitirdiğinizde ortak geçmiş uygulamada görünmez olur; tamamen silmek için &quot;Verilerimi sil&quot; kullanın.</li>
   <li>Davet kodları en fazla 1 saat, hatalı kod denemeleri kısa süre tutulur.</li>
+  <li>Anonim kullanım sayıları en fazla 400 gün (yaklaşık 13 ay) saklanır, sonra kendiliğinden silinir.</li>
 </ul>
 <h2>5. Verilerinizi silme</h2>
 <p>Uygulamada <strong>Ayarlar &gt; Verilerimi sil</strong> dediğinizde:</p>
@@ -95,6 +101,7 @@
   <li>Sunucudaki anonim kimliğiniz, eşleşmeniz (aktif ve geçmiş, saat dilimi adı dahil), cevaplarınız, adınız, ilişki seçiminiz, premium durumunuz, davet kodunuz, engel listeniz ve bildirim adresiniz <strong>kalıcı olarak silinir.</strong> (Satın alımınız mağaza hesabınızda kalır; &quot;Satın alımları geri yükle&quot; ile yeniden açabilirsiniz.)</li>
   <li>Ortak geçmiş tek kişiye ait olamayacağı için, eşleştiğiniz partnerin <strong>aynı eşleşmedeki</strong> cevapları da silinir ve eşleşmesi biter. Partnerinizin hesabı silinmez.</li>
   <li>Telefonunuzdaki cevaplar ve adlar da silinir.</li>
+  <li>Anonim kullanım sayıları (1.9) size bağlı olmadığından size ait olarak bulunamaz ve tek tek silinemez; en fazla 400 gün sonra kendiliğinden silinir.</li>
 </ul>
 <p><strong>Uygulamayı silmeden önce Ayarlar &gt; Verilerimi sil&apos;e basın; silmediyseniz destek@twinq.app adresine yazın.</strong> Uygulamayı &quot;Verilerimi sil&quot; demeden kaldırırsanız telefon anonim kimliğini unutur ve sunucudaki verilere uygulamadan ulaşılamaz; silme talebinizi e-postayla iletebilirsiniz. Bu durumda partneriniz eşleşmeyi Ayarlar &gt; &quot;Eşleşmeyi bitir ve engelle&quot; ile istediği zaman tek başına bitirebilir.</p>
 <p>Satın alma kayıtları Apple/Google ve RevenueCat'te, yasal yükümlülükler (ör. vergi ve muhasebe) gereği onların politikalarına göre saklanır.</p>

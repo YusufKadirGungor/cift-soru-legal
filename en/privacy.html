@@ -36,7 +36,7 @@
 <h1>Twinq — Privacy Policy</h1>
 <p>Last updated: December 14, 2026</p>
 <p>This policy explains what data the Twinq mobile app (the &quot;App&quot;) collects, why, and what rights you have over it. Data controller: <strong>Yusuf Kadir Güngör</strong> (&quot;we&quot;). Contact: <strong>destek@twinq.app</strong></p>
-<p>In short: the App <strong>does not ask for your email, phone number, location, contacts or photos.</strong> You may enter a name (a nickname is fine) if you like; it is optional. The App does no advertising or user tracking and uses no analytics tools. There is no sign-up or login.</p>
+<p>In short: the App <strong>does not ask for your email, phone number, location, contacts or photos.</strong> You may enter a name (a nickname is fine) if you like; it is optional. The App does no advertising or user tracking and uses no third-party analytics tools. It only collects anonymous usage counts that are not linked to you; you can turn this off in Settings (see 1.9). There is no sign-up or login.</p>
 <h2>1. Data we collect</h2>
 <h3>1.1. Anonymous ID</h3>
 <p>When the App first opens, your phone receives a random <strong>anonymous ID</strong> (a code such as <code>3f2a…</code>) on our server (Supabase). This ID is not linked to your name, email or phone number. It is used to connect pairing and your answers to the right person.</p>
@@ -65,19 +65,24 @@
 <p>To decide when the question of the day and the streak change over, the App uses your <strong>time zone name</strong> (for example <code>Europe/Istanbul</code>). If you are paired with a partner, this name is stored on the server in your pairing record so that the couple&apos;s day changes at the same moment; it applies only to the two of you. Your location or address is not stored, only this name. Your phone calculates the reminder time in local time. This information is deleted from the server when the pairing ends or when you choose <strong>Settings &gt; Delete my data</strong>.</p>
 <h3>1.8. Technical logs</h3>
 <p>Our server provider may briefly keep standard technical logs, such as IP address and time, during connections to keep the service secure. We do not use these logs to identify you.</p>
+<h3>1.9. Anonymous usage counts</h3>
+<p>To understand how the App is used and improve it, we keep <strong>anonymous event counts</strong> on our own server (Supabase). We do not use third-party analytics tools (such as Firebase or Mixpanel). The events collected are: app opened, intro finished, invite code created, connection request sent, paired, first question answered, today&apos;s question answered, a &quot;How Well Do You Know Me?&quot; round played, daily limit reached, payment screen viewed (where it was opened from), purchase made (which plan), purchases restored, reminder turned on, share card shared, and &quot;Delete my data&quot; used.</p>
+<p>Each event is stored only with the <strong>day</strong> (no time), app version, platform (iOS/Android) and app language (tr/en). Events are <strong>not linked to your anonymous ID, your pairing, your device or your IP address</strong>; your answers, your name or anything you type never go into events. Events cannot be linked to each other either, so no one can see who did what, only totals. A sending limit is applied to prevent abuse; the counter used for this is kept for at most 2 minutes and does not contain your ID in plain form.</p>
+<p>If you do not want this, turn off <strong>Settings &gt; Send anonymous usage data</strong>; while it is off, your phone sends no events. This choice is stored on your phone.</p>
 <h2>2. Why we process data</h2>
 <ul>
   <li>To show the question of the day, answers and streak (performance of the service),</li>
   <li>To pair two phones and show answers only to your partner,</li>
   <li>To unlock premium features, share premium with your paired partner and restore purchases,</li>
   <li>To change the couple&apos;s day at the same moment (time zone name),</li>
+  <li>To see anonymous usage counts so we can improve the App (legitimate interest; can be turned off in Settings),</li>
   <li>To prevent abuse (such as code guessing) and keep the service secure (legitimate interest).</li>
 </ul>
 <p>We <strong>do not sell your data, use it for advertising, or share it with third parties for marketing.</strong></p>
 <h2>3. Service providers and transfers abroad</h2>
 <p>Your data is processed only by the following providers, and only to deliver the service:</p>
 <ul>
-  <li><strong>Supabase</strong> — server and database (anonymous ID, pairing, time zone name, answers, optional name, premium status),</li>
+  <li><strong>Supabase</strong> — server and database (anonymous ID, pairing, time zone name, answers, optional name, premium status, anonymous usage counts),</li>
   <li><strong>RevenueCat</strong> — purchase records and premium status (with your anonymous ID),</li>
   <li><strong>Apple / Google</strong> — app store and payments,</li>
   <li><strong>Expo</strong> — sending notifications, only if notifications are on.</li>
@@ -88,6 +93,7 @@
   <li>Answers on your phone stay on your phone until you delete them or uninstall the App.</li>
   <li>Data on the server is kept until you choose &quot;Delete my data&quot;. When you end a pairing, the shared history is no longer visible in the App; to remove it completely, use &quot;Delete my data&quot;.</li>
   <li>Invite codes are kept for at most 1 hour, and wrong code attempts for a short time.</li>
+  <li>Anonymous usage counts are kept for at most 400 days (about 13 months), then deleted automatically.</li>
 </ul>
 <h2>5. Deleting your data</h2>
 <p>When you choose <strong>Settings &gt; Delete my data</strong> in the App:</p>
@@ -95,6 +101,7 @@
   <li>Your anonymous ID, pairings (active and past, including the time zone name), answers, name, relationship choice, premium status, invite code, block list and notification address on the server are <strong>permanently deleted.</strong> (Your purchase stays on your store account; you can reopen it with &quot;Restore purchases&quot;.)</li>
   <li>Because shared history cannot belong to one person, your partner&apos;s answers <strong>in the same pairing</strong> are also deleted and the pairing ends. Your partner&apos;s account is not deleted.</li>
   <li>Answers and names on your phone are deleted too.</li>
+  <li>Anonymous usage counts (1.9) are not linked to you, so they cannot be found as yours or deleted one by one; they are deleted automatically after at most 400 days.</li>
 </ul>
 <p><strong>Before deleting the App, tap Settings &gt; Delete my data; if you did not, write to destek@twinq.app.</strong> If you uninstall the App without choosing &quot;Delete my data&quot;, the phone forgets its anonymous ID and the server data can no longer be reached from the App; you can send your deletion request by email. In that case your partner can end the pairing on their own at any time with Settings &gt; &quot;End pairing and block&quot;.</p>
 <p>Purchase records are kept by Apple/Google and RevenueCat under their own policies, as required by legal obligations (such as tax and accounting).</p>
