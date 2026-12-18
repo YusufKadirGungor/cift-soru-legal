@@ -397,3 +397,25 @@ footer .brand svg { width: 40px; margin-right: 0 }
   .controls button { width: 38px; height: 38px }
   th, td { font-size: 11px }
 }
+
+/* Legal pages */
+.legal { width: min(50ch, 100% - 2 * var(--gutter)); margin-inline: auto; padding: 36px 0 72px; overflow-wrap: break-word }
+.legal h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; letter-spacing: -.033em; margin-bottom: 16px }
+.legal h2 { font-size: clamp(24px, 3vw, 30px); line-height: 1.2; color: var(--orange); margin: 44px 0 14px }
+.legal h3 { font-size: 20px; line-height: 1.3; margin: 28px 0 10px }
+.legal :is(h2, h3) { scroll-margin-top: var(--header-height) }
+.legal p, .legal ul { margin-block: 0 16px }
+.legal ul { padding-left: 22px; list-style: disc; color: var(--soft) }
+.legal li { margin-block: 6px }
+.legal li::marker { color: var(--lilac) }
+.legal strong { color: var(--paper) }
+.legal a { color: var(--orange); font-weight: 600; text-decoration: underline }
+.legal code { background: #ffffff14; padding: 1px 5px; border-radius: 5px }
+.legal table { display: block; overflow-x: auto; table-layout: auto }
+.legal .toc { display: block; margin: 32px 0; padding: 20px 24px; border: 1px solid var(--line); border-radius: 20px; background: #251933; font-size: 15px; font-weight: 500 }
+.legal .toc p { margin: 0 0 8px; color: var(--paper); font: 700 20px/1.3 var(--display) }
+.legal .toc ul { margin: 0; list-style: none; padding: 0 }
+.legal .toc ul ul { padding-left: 18px; font-size: 14px }
+.legal .toc li { margin: 0 }
+.legal .toc a { display: block; padding-block: 5px; color: inherit; font-weight: inherit; text-decoration: none }
+.legal .toc a:hover { color: var(--orange) }
