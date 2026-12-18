@@ -120,7 +120,7 @@
       <img width="880" height="440" src="duo.webp" alt="" fetchpriority="high">
       <div class="panel open" role="group" aria-labelledby="question">
         <p class="eyebrow"><svg aria-hidden="true"><use href="#sun"/></svg>Günün sorusu</p>
-        <h2 id="question">Bugün seni en çok ne güldürdü?</h2>
+        <h2 id="question">Bana hiç söylemediğin bir şey ne?</h2>
         <div class="answers">
           <div class="you">
             <span><svg aria-hidden="true"><use href="#heart"/></svg>Sen</span>
@@ -128,12 +128,12 @@
               <input id="answer" maxlength="80" enterkeyhint="send" aria-label="Cevabın" placeholder="Cevabını yaz…" required pattern=".*\S.*" title="Bir cevap yaz">
               <button aria-label="Cevabını gönder"><svg aria-hidden="true"><use href="#plane"/></svg></button>
             </form>
-            <p>Sabahki dans denemen.</p>
+            <p>İlk buluşmamızdan önce üç kez kıyafet değiştirdim.</p>
           </div>
           <div class="partner">
             <span><svg aria-hidden="true"><use href="#heart"/></svg>Partnerin</span>
             <div class="secret" hidden><i></i><svg aria-hidden="true"><use href="#lock"/></svg></div>
-            <p>Kedinin bizimle yoga yapması!</p>
+            <p>İlk mesajını 20 dakika düşünüp yazmıştım.</p>
           </div>
         </div>
         <div class="status" role="status"></div>
@@ -142,10 +142,10 @@
     </div>
   </section>
 
-  <section class="wrap decks" aria-labelledby="desteler">
+  <section class="wrap decks" id="desteler" aria-labelledby="desteler-title">
     <div class="deck-head">
       <div>
-        <h2 id="desteler">Soru desteleri</h2>
+        <h2 id="desteler-title">Soru desteleri</h2>
         <p>7 deste, 7 farklı konu. Örnek soru için bir kartı çevir.</p>
       </div>
       <div class="controls" hidden>
@@ -220,10 +220,10 @@
     </ul>
   </section>
 
-  <section class="wrap game" aria-labelledby="tanima">
+  <section class="wrap game" id="tanima" aria-labelledby="tanima-title">
     <div>
       <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Oyun modu</p>
-      <h2 id="tanima">Beni Ne Kadar <em>Tanıyorsun?</em></h2>
+      <h2 id="tanima-title">Beni Ne Kadar <em>Tanıyorsun?</em></h2>
       <p>Kendi cevabını yaz, partnerinin cevabını tahmin et. İkiniz de bitirince tahminlerinizi puanlayın ve uyumunuzu görün.</p>
       <strong>Günde 5 soru ücretsiz.</strong>
     </div>
@@ -241,9 +241,9 @@
     </div>
   </section>
 
-  <section class="wrap pricing" aria-labelledby="fiyatlar">
+  <section class="wrap pricing" id="fiyatlar" aria-labelledby="fiyatlar-title">
     <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Twinq Premium</p>
-    <h2 id="fiyatlar">Tek ödeme, <em>ikiniz için.</em></h2>
+    <h2 id="fiyatlar-title">Tek ödeme, <em>ikiniz için.</em></h2>
     <p>Günlük soru, 3 deste ve günde 5 “Beni Ne Kadar Tanıyorsun?” sorusu ücretsiz. Reklam yok.</p>
     <p>Biriniz Premium alınca ikinize de 7 deste ve sınırsız soru açılır.</p>
     <ul class="plans">
@@ -258,7 +258,7 @@
       </li>
       <li>
         <h3>Ömür boyu</h3>
-        <b>499 TL</b><span> tek seferlik</span>
+        <b>499 TL</b> <span>tek seferlik</span>
       </li>
     </ul>
     <p class="trial">Deneme sonunda yıllık ücret alınır. Deneme bitmeden en az 24 saat önce iptal edersen ücret alınmaz.</p>
@@ -294,8 +294,8 @@
     </details>
   </section>
 
-  <section class="wrap questions" aria-labelledby="sss">
-    <h2 id="sss">Sıkça sorulanlar</h2>
+  <section class="wrap questions" id="sss" aria-labelledby="sss-title">
+    <h2 id="sss-title">Sıkça sorulanlar</h2>
     <div class="faq">
     <details>
       <summary>Cevaplarımı kim görebilir?</summary>
