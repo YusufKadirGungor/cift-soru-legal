@@ -63,7 +63,7 @@
 <h3>1.6. Bildirim adresi (yalnızca bildirimler açıksa)</h3>
 <p>&quot;Partnerin cevapladı&quot; bildirimi açıksa, telefonunuzun bildirim adresi (Expo push token) sunucuda saklanır ve bildirim Expo'nun bildirim servisi üzerinden gönderilir. Bildirimler kapalıyken bu adres toplanmaz.</p>
 <h3>1.7. Saat dilimi</h3>
-<p>Uygulama, günün sorusunun ve serinin hangi anda değişeceğini belirlemek için <strong>saat dilimi adını</strong> (ör. <code>Europe/Istanbul</code>) kullanır. Partnerinizle eşleştiyseniz bu ad, çiftin günü aynı anda değişsin diye sunucuda eşleşme kaydınızda saklanır; yalnızca ikiniz için geçerlidir. Konumunuz veya adresiniz saklanmaz; yalnızca bu ad tutulur. Hatırlatma saatini telefonunuz yerel saatte hesaplar. Eşleşme bitince veya <strong>Ayarlar &gt; Verilerimi sil</strong> dediğinizde bu bilgi sunucudan silinir.</p>
+<p>Uygulama, günün sorusunun ve serinin hangi anda değişeceğini belirlemek için <strong>saat dilimi adını</strong> (ör. <code>Europe/Istanbul</code>) kullanır. Partnerinizle eşleştiyseniz bu ad, çiftin günü aynı anda değişsin diye sunucuda eşleşme kaydınızda saklanır; yalnızca ikiniz için geçerlidir. Konumunuz veya adresiniz saklanmaz; yalnızca bu ad tutulur. Hatırlatma saatini telefonunuz yerel saatte hesaplar. Çiftin saat dilimi adı eşleşme kaydıyla birlikte silinir (bölüm 4).</p>
 <h3>1.8. Teknik kayıtlar</h3>
 <p>Sunucu sağlayıcımız, hizmetin güvenli çalışması için bağlantı sırasında IP adresi ve zaman gibi standart teknik kayıtları kısa süreliğine tutabilir. Bu kayıtları sizi tanımak için kullanmayız.</p>
 <h3>1.9. Anonim kullanım sayıları</h3>
@@ -109,7 +109,9 @@
 <h2>4. Saklama süresi</h2>
 <ul>
   <li>Telefondaki cevaplar, siz silene veya uygulamayı kaldırana kadar telefonunuzda kalır.</li>
-  <li>Sunucudaki veriler, siz &quot;Verilerimi sil&quot; diyene kadar saklanır. Eşleşmeyi bitirdiğinizde ortak geçmiş uygulamada görünmez olur; tamamen silmek için &quot;Verilerimi sil&quot; kullanın.</li>
+  <li>Eşleşme bitince ortak geçmişiniz uygulamada gizlenir. Eşleşme kaydını, soru turlarını, cevapları, tahminleri, işaretleri ve ortak Premium aylarını <strong>30 gün</strong> saklarız. Bu sürede aynı kişiyle yeniden eşleşirseniz onaydan sonra geçmişiniz ve seriniz kaldığı yerden devam eder. Yeni bir partner eski cevaplarınızı asla göremez.</li>
+  <li>Yeniden eşleşmezseniz 30 gün dolduktan sonraki ilk otomatik temizlikte bu verileri kalıcı olarak sileriz. Hemen silmek için <strong>Ayarlar &gt; Verilerimi sil</strong> seçeneğini kullanabilirsiniz. Engel kaydı eşleşmeden ayrı tutulur.</li>
+  <li>Ayrı bir saklama süresi belirtilmeyen diğer hesap verileri, siz “Verilerimi sil” seçeneğini kullanana kadar sunucuda saklanır.</li>
   <li>Davet kodları 24 saat geçerlidir (silinme zamanı için 1.3'e bakın). Hatalı kod denemesi kayıtları "Verilerimi sil" ile silinir.</li>
   <li>Anonim kullanım sayıları en fazla 400 gün (yaklaşık 13 ay) saklanır, sonra kendiliğinden silinir.</li>
 </ul>

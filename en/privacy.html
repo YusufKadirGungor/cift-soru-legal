@@ -63,7 +63,7 @@
 <h3>1.6. Notification address (only if notifications are on)</h3>
 <p>If the &quot;Your partner answered&quot; notification is on, your phone&apos;s notification address (Expo push token) is stored on the server and the notification is sent through Expo&apos;s notification service. This address is not collected while notifications are off.</p>
 <h3>1.7. Time zone</h3>
-<p>To decide when the question of the day and the streak change over, the App uses your <strong>time zone name</strong> (for example <code>Europe/Istanbul</code>). If you are paired with a partner, this name is stored on the server in your pairing record so that the couple&apos;s day changes at the same moment; it applies only to the two of you. Your location or address is not stored, only this name. Your phone calculates the reminder time in local time. This information is deleted from the server when the pairing ends or when you choose <strong>Settings &gt; Delete my data</strong>.</p>
+<p>To decide when the question of the day and the streak change over, the App uses your <strong>time zone name</strong> (for example <code>Europe/Istanbul</code>). If you are paired with a partner, this name is stored on the server in your pairing record so that the couple&apos;s day changes at the same moment; it applies only to the two of you. Your location or address is not stored, only this name. Your phone calculates the reminder time in local time. The couple&apos;s time zone name is deleted with the pairing record (section 4).</p>
 <h3>1.8. Technical logs</h3>
 <p>Our server provider may briefly keep standard technical logs, such as IP address and time, during connections to keep the service secure. We do not use these logs to identify you.</p>
 <h3>1.9. Anonymous usage counts</h3>
@@ -109,7 +109,9 @@
 <h2>4. Retention</h2>
 <ul>
   <li>Answers on your phone stay on your phone until you delete them or uninstall the App.</li>
-  <li>Data on the server is kept until you choose &quot;Delete my data&quot;. When you end a pairing, the shared history is no longer visible in the App; to remove it completely, use &quot;Delete my data&quot;.</li>
+  <li>When a pairing ends, your shared history is hidden in the App. We keep the pairing record, question rounds, answers, guesses, marks and shared Premium months for <strong>30 days</strong>. If you pair with the same person again within that time, your history and streak resume once the request is approved. A new partner can never see your previous answers.</li>
+  <li>Unless you pair with each other again, we permanently delete this data during the first automatic cleanup after 30 days. For immediate deletion, use <strong>Settings &gt; Delete my data</strong>. We keep the block record separately.</li>
+  <li>We keep other account data on the server until you choose “Delete my data” unless a different retention period is specified.</li>
   <li>Invite codes are valid for 24 hours (see 1.3 for when they are deleted). Records of wrong code attempts are deleted with &quot;Delete my data&quot;.</li>
   <li>Anonymous usage counts are kept for at most 400 days (about 13 months), then deleted automatically.</li>
 </ul>
