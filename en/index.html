@@ -42,234 +42,18 @@
   ]
 }
 </script>
-<script>document.documentElement.className = "js";</script>
 <link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jakarta-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url(../fonts/bricolage-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; font-display: swap; src: url(../fonts/bricolage-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400 800; font-display: swap; src: url(../fonts/jakarta-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-  @font-face { font-family: "Plus Jakarta Sans"; font-weight: 400 800; font-display: swap; src: url(../fonts/jakarta-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-
-  :root {
-    --bg: #160E1C; --card: #22162B; --border: #3A2A48;
-    --text: #FBF4EC; --text2: #DCD0E3; --muted: #A895B4;
-    --me: #FFB561; --on-me: #2B1606; --me-bubble: #3A2618; --me-line: #7A5532;
-    --partner: #C7B0FF; --partner-bubble: #2C2147;
-    --gold: #FFD43B;
-    --display: "Bricolage Grotesque", "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-  body { background: var(--bg); color: var(--text); font: 400 17px/1.6 "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; overflow-wrap: break-word; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  h1, h2, .wordmark, .amount, .try-q, .dq, .kq { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; }
-  h2 { font-size: 30px; line-height: 1.2; margin-bottom: 8px; }
-  h3 { font-size: 18px; font-weight: 800; line-height: 1.35; }
-  p { color: var(--text2); }
-  a { color: var(--me); font-weight: 600; }
-  button { font: inherit; color: inherit; }
-  :focus-visible { outline: 2px solid var(--me); outline-offset: 3px; border-radius: 6px; }
-  section { padding: 56px 0; border-top: 1px solid var(--border); }
-  .intro { margin-bottom: 24px; max-width: 34em; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-  /* Üst çubuk */
-  .top { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
-  .brand { display: flex; align-items: center; gap: 10px; }
-  .brand svg { width: 36px; height: 35px; }
-  .wordmark { font-size: 28px; line-height: 1; }
-  .wordmark span { color: var(--me); }
-  .lang { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--muted); }
-  .lang a { display: inline-block; padding: 10px 4px; font-weight: 800; }
-  .lang [aria-current] { color: var(--text); padding: 10px 4px; }
-
-  /* Hero: canlı mini deneme */
-  .hero { display: grid; gap: 32px; padding: 20px 0 56px; }
-  h1 { font-size: 44px; line-height: 1.05; margin-bottom: 14px; }
-  .lead { font-size: 18px; max-width: 24em; }
-  .soon { margin-top: 14px; font-size: 15px; color: var(--muted); }
-
-  .try { padding: 20px 16px 16px; border: 1px solid var(--border); border-radius: 28px; background: var(--card); }
-  .try-label { font-size: 14px; font-weight: 700; color: var(--muted); }
-  .try-q { margin: 2px 0 16px; font-size: 26px; line-height: 1.2; color: var(--text); }
-  .halves { display: grid; gap: 10px; }
-  .try.open .halves { grid-template-columns: 1fr 1fr; }
-  .half { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px; border-radius: 20px; background: var(--me-bubble); }
-  .half.pt { min-height: 96px; background: var(--partner-bubble); }
-  .try.open .half { min-height: 128px; }
-  .who { font-size: 14px; font-weight: 800; color: var(--me); }
-  .pt .who { color: var(--partner); }
-  .said { font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--text); }
-  .write { display: flex; gap: 8px; }
-  .write input { flex: 1; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--me-line); border-radius: 14px; background: var(--bg); color: var(--text); font: inherit; font-size: 16px; }
-  .write input::placeholder { color: var(--muted); opacity: 1; }
-  .write input[aria-invalid="true"] { border-color: var(--me); }
-  .write input[aria-invalid="true"]::placeholder { color: var(--me); }
-  .send { flex: none; min-height: 48px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--me); color: var(--on-me); font-weight: 800; cursor: pointer; }
-  .try.open .write, .try:not(.open) .me .said { display: none; }
-  .pt .said { filter: blur(7px); user-select: none; transition: filter .5s .35s; }
-  .try.open .pt .said { filter: none; user-select: auto; }
-  .lock { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 44px; height: 44px; margin: -10px 0 0 -22px; border-radius: 50%; background: var(--bg); color: var(--partner); transition: opacity .25s .25s, visibility 0s .5s; }
-  .lock svg { width: 22px; height: 22px; overflow: visible; }
-  .shackle { transition: transform .25s; }
-  .try.open .shackle { transform: translateY(-4px); }
-  .try.open .lock { opacity: 0; visibility: hidden; }
-  .try-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; }
-  .status { font-size: 15px; font-weight: 600; color: var(--text2); }
-  .again { flex: none; min-height: 44px; padding: 0 4px; border: 0; background: none; color: var(--me); font-weight: 700; cursor: pointer; }
-
-  /* Desteler: üst üste kartlar */
-  .decks-head p { margin-bottom: 0; }
-  .stack { position: relative; margin-top: 24px; outline-offset: 6px; border-radius: 24px; touch-action: pan-y; user-select: none; }
-  .cards { list-style: none; display: grid; gap: 12px; }
-  .dcard { display: flex; flex-direction: column; gap: 14px; padding: 22px 22px 26px; border: 1px solid var(--border); border-radius: 24px; background: var(--card); }
-  .dmeta { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; color: var(--text); }
-  .dmeta i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
-  .dtag { margin-left: auto; font-size: 14px; font-weight: 700; color: var(--muted); }
-  .dtag.prem { color: var(--gold); }
-  .dq { font-size: 24px; line-height: 1.25; color: var(--text); }
-  .js .cards { display: grid; gap: 0; padding-bottom: 26px; cursor: pointer; }
-  .js .dcard { grid-area: 1 / 1; transform-origin: 50% 100%; transition: transform .3s, opacity .3s; }
-  .js .dcard[data-pos="1"] { transform: translateY(13px) scale(.95); }
-  .js .dcard[data-pos="2"] { transform: translateY(26px) scale(.9); }
-  .js .dcard[data-pos="3"] { transform: translateY(26px) scale(.9); opacity: 0; }
-  .js .dcard:not([data-pos="0"]) > * { visibility: hidden; }
-  .js .dcard[data-pos="1"] { background: #1D1325; }
-  .js .dcard[data-pos="2"] { background: #1A1121; }
-  .stack-nav { display: none; align-items: center; gap: 8px; margin-top: 16px; }
-  .js .stack-nav { display: flex; }
-  .stack-nav button { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--border); border-radius: 50%; background: var(--card); color: var(--text); cursor: pointer; }
-  .stack-nav svg { width: 20px; height: 20px; }
-  .count { min-width: 4em; text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); }
-
-  /* Beni Ne Kadar Tanıyorsun? Varsayılan hal son kare; bölüm görününce bir kez oynar. */
-  .know { display: grid; gap: 12px; max-width: 760px; }
-  .kq { text-align: center; font-size: 20px; line-height: 1.3; color: var(--text); }
-  .kcards { display: grid; gap: 12px; }
-  .kc { display: grid; gap: 10px; padding: 14px; border-radius: 18px; background: var(--me-bubble); }
-  .kc.pt { background: var(--partner-bubble); }
-  .kc > strong { font-size: 15px; color: var(--me); }
-  .kc.pt > strong { color: var(--partner); }
-  .kl { display: block; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .kv { position: relative; min-height: 26px; }
-  .kt { display: block; font-weight: 700; line-height: 26px; color: var(--text); }
-  .kskel { position: absolute; inset: 0; display: flex; align-items: center; gap: 8px; opacity: 0; }
-  .kskel i { display: block; width: 55%; height: 10px; border-radius: 99px; background: rgba(251,244,236,.18); }
-  .kskel i + i { width: 25%; }
-  .kmarks { display: flex; gap: 6px; }
-  .kmarks i { flex: 1; padding: 4px 0; border: 1px solid var(--border); border-radius: 99px; text-align: center; font-style: normal; font-size: 13px; font-weight: 800; color: var(--muted); }
-  .kc.me .kmarks .ok { --lit: #8AD98A; --on: #1B1022; }
-  .kc.pt .kmarks .near { --lit: var(--me); --on: #1B1022; }
-  .kc.me .kmarks .ok, .kc.pt .kmarks .near { border-color: var(--lit); background: var(--lit); color: #1B1022; }
-  .kscore { justify-self: center; padding: 6px 22px; border: 1px solid var(--gold); border-radius: 99px; font-family: var(--display); font-size: 24px; font-weight: 700; line-height: 1.3; color: var(--gold); }
-  .kcaps { position: relative; height: 24px; text-align: center; }
-  .kcaps span { position: absolute; inset: 0; font-size: 14px; font-weight: 700; color: var(--text2); opacity: 0; }
-  .kcaps span:last-child { opacity: 1; }
-  .know-anim .kskel { animation: kskel 8s both; }
-  .know-anim .kt { animation: ktext 8s both; }
-  .know-anim .kc.pt .kt, .know-anim .kc.pt .kskel { animation-delay: .4s; }
-  .know-anim .kmarks i { animation: kchip 8s both; }
-  .know-anim .kscore { animation: kscore 8s both; }
-  .know-anim .kcaps span { animation: kcap 2s both; }
-  .know-anim .kcaps span:nth-child(2) { animation-delay: 2s; }
-  .know-anim .kcaps span:nth-child(3) { animation-delay: 4s; }
-  .know-anim .kcaps span:last-child { animation: kcaplast 8s both; }
-  .know-anim.paused * { animation-play-state: paused !important; }
-  @keyframes kskel { 0% { opacity: 0; } 4%, 22% { opacity: 1; } 27%, 100% { opacity: 0; } }
-  @keyframes ktext { 0%, 25% { opacity: 0; transform: translateY(.4em); } 32%, 100% { opacity: 1; transform: none; } }
-  @keyframes kchip { 0%, 52% { border-color: var(--border); background: transparent; color: var(--muted); } 57%, 100% { border-color: var(--lit, var(--border)); background: var(--lit, transparent); color: var(--on, var(--muted)); } }
-  @keyframes kscore { 0%, 74% { opacity: 0; transform: scale(.8); } 80% { opacity: 1; transform: scale(1.06); } 84%, 100% { opacity: 1; transform: none; } }
-  @keyframes kcap { 0% { opacity: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; } }
-  @keyframes kcaplast { 0%, 75% { opacity: 0; } 78%, 100% { opacity: 1; } }
-
-  /* Fiyatlar */
-  .big { font-size: 40px; line-height: 1.08; margin-bottom: 12px; }
-  .plans { display: grid; gap: 12px; list-style: none; }
-  .plan { display: flex; flex-direction: column; gap: 4px; padding: 20px; border: 1px solid var(--border); border-radius: 22px; background: var(--card); }
-  .plan.best { border: 2px solid var(--me); background: var(--me-bubble); }
-  .price { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
-  .amount { font-size: 36px; line-height: 1.3; color: var(--text); white-space: nowrap; }
-  .per { font-size: 15px; font-weight: 700; color: var(--muted); }
-  .trial { font-size: 16px; font-weight: 800; color: var(--me); }
-  .note { font-size: 14px; color: var(--text2); }
-  .perks { display: grid; gap: 10px; max-width: 760px; margin-top: 28px; list-style: none; }
-  .perks li { display: flex; align-items: flex-start; gap: 10px; color: var(--text); }
-  .perks svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--gold); }
-  .perks small { color: var(--muted); font-size: 15px; }
-  .all { max-width: 760px; margin-top: 24px; }
-  .all table { margin: 0 18px 18px; width: calc(100% - 36px); }
-  .fine { max-width: 760px; margin-top: 18px; font-size: 14px; color: var(--muted); }
-
-  /* Karşılaştırma tablosu */
-  table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 14px; line-height: 1.4; }
-  col.c-free { width: 72px; }
-  col.c-prem { width: 88px; }
-  th, td { padding: 12px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-  th:first-child { padding-left: 0; text-align: left; }
-  thead th { vertical-align: top; font-size: 14px; font-weight: 800; }
-  thead small { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; line-height: 1.35; color: var(--text2); }
-  tbody th { font-weight: 600; color: var(--text); }
-  td { text-align: center; font-size: 13px; font-weight: 700; color: var(--text2); }
-  thead th:last-child, td:last-child { background: var(--partner-bubble); }
-  thead th:last-child { border-radius: 14px 14px 0 0; color: var(--gold); }
-  tbody tr:last-child td:last-child { border-radius: 0 0 14px 14px; }
-  td:last-child { color: var(--gold); }
-  .tick, .dash { display: inline-block; width: 20px; height: 20px; vertical-align: middle; color: var(--text2); }
-  td:last-child .tick.gold { color: var(--gold); }
-  .dash { color: var(--muted); }
-
-  /* Açılır kutular (SSS ve tüm özellikler) */
-  .faq { display: grid; gap: 10px; max-width: 760px; margin-top: 16px; }
-  details { border: 1px solid var(--border); border-radius: 16px; background: var(--card); }
-  summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 14px 18px; font-weight: 700; line-height: 1.4; cursor: pointer; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; flex: none; font-size: 26px; font-weight: 500; line-height: 1; color: var(--me); }
-  details[open] summary::after { content: "\2212"; }
-  details > p { padding: 0 18px 18px; font-size: 16px; }
-
-  /* Mağazalar ve alt */
-  .cta { text-align: center; }
-  .stores { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 420px; margin: 20px auto 0; list-style: none; }
-  .store { padding: 12px 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); line-height: 1.3; }
-  .store strong { display: block; font-size: 16px; font-weight: 800; white-space: nowrap; }
-  .store span { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--me); }
-  footer { padding: 28px 0 40px; border-top: 1px solid var(--border); font-size: 15px; }
-  footer nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
-  footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; overflow-wrap: anywhere; }
-  footer p { margin-top: 8px; color: var(--muted); }
-
-  @media (min-width: 560px) {
-    .kcards { grid-template-columns: 1fr 1fr; }
-  }
-  @media (min-width: 760px) {
-    .plans { grid-template-columns: repeat(3, 1fr); }
-    table { font-size: 16px; }
-    col.c-free, col.c-prem { width: 160px; }
-    thead th { font-size: 16px; }
-    thead small { font-size: 13px; }
-    td { font-size: 15px; }
-  }
-  @media (min-width: 900px) {
-    .hero { grid-template-columns: 1fr 460px; align-items: center; gap: 56px; padding: 40px 0 88px; }
-    h1 { font-size: 72px; }
-    h2 { font-size: 38px; }
-    .big { font-size: 60px; }
-    .lead { font-size: 20px; }
-    .try { padding: 26px 22px 20px; }
-    .try-q { font-size: 30px; }
-    section { padding: 88px 0; }
-    .decks { display: grid; grid-template-columns: 1fr 480px; gap: 56px; align-items: center; }
-    .stack { margin-top: 0; }
-    .dq { font-size: 28px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  }
-</style>
+<link rel="stylesheet" href="../site.css">
+<script src="../site.js" defer></script>
+<noscript><style>
+  .deck .sample { display: block; font-size: 18px }
+  .deck svg, .deck-head p, .quiz, #menu { display: none }
+  .game { display: block }
+</style></noscript>
 </head>
-<body>
-
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 104 100">
     <circle cx="40" cy="50" r="34" fill="none" stroke="#FFB561" stroke-width="4"/>
@@ -284,148 +68,209 @@
   <symbol id="dash" viewBox="0 0 24 24">
     <path d="M7 12 H17" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
   </symbol>
-  <symbol id="prev" viewBox="0 0 24 24">
-    <path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
-  <symbol id="next" viewBox="0 0 24 24">
-    <path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </symbol>
+
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="flip" viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 21C-8 9 5-2 12 6 19-2 32 9 12 21"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v1.5"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="m21 3-7 18-3-8-8-3 18-7Zm0 0L11 13"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0C13 9 15 11 24 12 15 13 13 15 12 24 11 15 9 13 0 12 9 11 11 9 12 0Z" stroke="none" fill="currentColor"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
 </svg>
 
-<div class="wrap">
-
-<div class="top">
-  <div class="brand">
-    <svg aria-hidden="true"><use href="#logo"/></svg>
-    <span class="wordmark">twin<span>q</span></span>
-  </div>
-  <div class="lang" aria-label="Language / Dil"><a href="../" hreflang="tr" lang="tr">TR</a> | <span aria-current="page">EN</span></div>
-</div>
-
-<header class="hero">
-  <div>
-    <h1>Same question,<br> two hearts.</h1>
-    <p class="lead">You both get the same question every day. You each answer in secret; once you both have, the answers open together.</p>
-    <p class="soon">Coming soon to the App Store and Google Play.</p>
-  </div>
-
-  <!-- Without JavaScript the open state (class="open") shows; with it the page starts locked.
-       The answer typed here is never sent or saved anywhere; it is gone on reload. -->
-  <div class="try open" id="try" role="group" aria-labelledby="try-label try-q">
-    <p class="try-label" id="try-label">Today's question</p>
-    <p class="try-q" id="try-q">What made you laugh the most today?</p>
-    <div class="halves" id="halves">
-      <div class="half me">
-        <p class="who">You</p>
-        <div class="write">
-          <label class="sr" for="try-input">Your answer</label>
-          <input id="try-input" type="text" maxlength="80" autocomplete="off" enterkeyhint="send" placeholder="Write your answer">
-          <button class="send" id="try-send" type="button">Send</button>
-        </div>
-        <p class="said" id="try-mine">Your dance attempt this morning.</p>
-      </div>
-      <div class="half pt">
-        <p class="who">Your partner</p>
-        <p class="said" id="try-theirs">The cat trying to fit in the box.</p>
-        <span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="shackle" d="M8 11 V8 a4 4 0 0 1 8 0 V11" fill="none" stroke="currentColor" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/></svg></span>
-      </div>
-    </div>
-    <div class="try-foot">
-      <p class="status" id="try-status" aria-live="polite"></p>
-      <button class="again" id="try-again" type="button" hidden>Write again</button>
-    </div>
-  </div>
+<header class="wrap">
+  <a class="brand" href="#top" aria-label="Twinq"><svg aria-hidden="true"><use href="#logo"/></svg><span>twin<b>q</b></span></a>
+  <nav id="nav" aria-label="Main menu">
+      <a href="#desteler">Decks</a>
+      <a href="#tanima">Game mode</a>
+      <a href="#fiyatlar">Premium</a>
+      <a href="#sss">FAQ</a>
+  </nav>
+  <div class="lang" aria-label="Language / Dil"><a href="../" hreflang="tr" lang="tr">TR</a><span aria-current="page">EN</span></div>
+  <button type="button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
 </header>
 
-<main>
-
-<section aria-labelledby="desteler">
-  <div class="decks">
-    <div class="decks-head">
-      <h2 id="desteler">7 decks</h2>
-      <p class="intro">Each deck has its own mood. Three are free, four come with Premium.</p>
-      <div class="stack-nav">
-        <button type="button" id="deck-prev" aria-label="Previous deck"><svg aria-hidden="true"><use href="#prev"/></svg></button>
-        <span class="count" id="deck-count" aria-hidden="true">1 / 7</span>
-        <button type="button" id="deck-next" aria-label="Next deck"><svg aria-hidden="true"><use href="#next"/></svg></button>
+<main id="main">
+  <section class="hero wrap" aria-labelledby="slogan">
+    <div class="copy">
+      <div class="kicker"><svg aria-hidden="true"><use href="#heart"/></svg><svg aria-hidden="true"><use href="#heart"/></svg>A daily question game for couples</div>
+      <h1 id="slogan">Same question,<br> <span>two hearts.</span>
+        <svg class="sketch" viewBox="0 0 89 82" aria-hidden="true">
+          <path d="M43 74C32 63 1 39 7 24 12 11 29 18 38 36 38 16 48 2 59 6 81 14 54 51 43 74Z"/>
+          <path d="m74 8 5-5m-5 17 10-1m-12 12 6 4"/>
+        </svg>
+      </h1>
+      <p>You both get the same question every day. Your answers stay secret until <strong>you’ve both replied.</strong> Then they open together.</p>
+      <div class="stores" role="group" aria-label="Stores">
+        <button disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.06 12.54c.03 3.28 2.88 4.38 2.91 4.4-.02.08-.46 1.58-1.5 3.13-.91 1.34-1.86 2.67-3.35 2.7-1.46.03-1.93-.87-3.6-.87-1.68 0-2.2.84-3.59.9-1.44.05-2.54-1.45-3.45-2.79C2.6 17.27 1.16 12.26 3.1 8.87c.96-1.68 2.68-2.75 4.55-2.78 1.42-.03 2.77.95 3.64.95.88 0 2.51-1.17 4.24-1 1.73.07 3.3.72 4.4 2.36-.09.05-2.9 1.7-2.87 4.14ZM14.45 4.36C15.21 3.43 15.74 2.14 15.6.84c-1.11.05-2.46.74-3.27 1.67-.72.82-1.36 2.13-1.19 3.4 1.24.1 2.52-.63 3.31-1.55Z"/></svg>
+          <span><small>Coming soon</small>App Store</span>
+        </button>
+        <button disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2.4v19.2L12.6 12ZM4.4 1.7l9.2 9.2 2.9-2.8L5.6 1.8a1.7 1.7 0 0 0-1.2-.1Zm0 20.6a1.7 1.7 0 0 0 1.2-.1l10.9-6.3-2.9-2.8Zm10.3-10.3 3.1 3.1 3.1-1.8a1.5 1.5 0 0 0 0-2.6l-3.1-1.8Z"/></svg>
+          <span><small>Coming soon</small>Google Play</span>
+        </button>
       </div>
     </div>
-    <div class="stack" id="stack" role="group" aria-label="Decks. Use the left and right arrow keys to switch.">
-      <ol class="cards">
-        <li class="dcard" style="--c:#FFB561"><p class="dmeta"><i></i>Daily<span class="dtag">Free</span></p><p class="dq">What was the most beautiful thing you saw today?</p></li>
-        <li class="dcard" style="--c:#6FD3C0"><p class="dmeta"><i></i>Getting to Know<span class="dtag">Free</span></p><p class="dq">What was your favorite game as a kid?</p></li>
-        <li class="dcard" style="--c:#D6E26B"><p class="dmeta"><i></i>Fun<span class="dtag">Free</span></p><p class="dq">If you had a superpower, which would it be?</p></li>
-        <li class="dcard" style="--c:#7FA8FF"><p class="dmeta"><i></i>Deep<span class="dtag prem">Premium</span></p><p class="dq">What would you most want to change in life?</p></li>
-        <li class="dcard" style="--c:#C7B0FF"><p class="dmeta"><i></i>Future<span class="dtag prem">Premium</span></p><p class="dq">Where do you want to be in five years?</p></li>
-        <li class="dcard" style="--c:#FF8FB1"><p class="dmeta"><i></i>Romantic<span class="dtag prem">Premium</span></p><p class="dq">What did you feel when you first saw me?</p></li>
-        <li class="dcard" style="--c:#FF8A78"><p class="dmeta"><i></i>Long Distance<span class="dtag prem">Premium</span></p><p class="dq">When during the day do you miss me most?</p></li>
-      </ol>
-      <p class="sr" id="deck-live" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
 
-<section aria-labelledby="tanima">
-  <h2 id="tanima">How Well Do You Know Me?</h2>
-  <p class="intro">Write your own answer and guess your partner's. Then mark each other's guesses. Free: 5 questions a day.</p>
-  <p class="sr">Example: You wrote Autumn and guessed Summer. Your partner wrote Summer and guessed Winter. The guesses were marked Right and Close, and the match came out at 80 percent.</p>
-  <div class="know" id="know" aria-hidden="true">
-    <p class="kq">What’s your favorite season?</p>
-    <div class="kcards">
-      <div class="kc me"><strong>You</strong>
-        <div><span class="kl">Your answer</span><div class="kv"><span class="kt">Autumn</span><span class="kskel"><i></i><i></i></span></div></div>
-        <div><span class="kl">Your guess for your partner</span><div class="kv"><span class="kt">Summer</span><span class="kskel"><i></i><i></i></span></div></div>
-        <div class="kmarks"><i class="ok">Right</i><i class="near">Close</i><i class="no">Wrong</i></div>
-      </div>
-      <div class="kc pt"><strong>Your partner</strong>
-        <div><span class="kl">Their answer</span><div class="kv"><span class="kt">Summer</span><span class="kskel"><i></i><i></i></span></div></div>
-        <div><span class="kl">Their guess for you</span><div class="kv"><span class="kt">Winter</span><span class="kskel"><i></i><i></i></span></div></div>
-        <div class="kmarks"><i class="ok">Right</i><i class="near">Close</i><i class="no">Wrong</i></div>
+    <div class="demo">
+      <div class="sky" aria-hidden="true"><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg><svg aria-hidden="true"><use href="#spark"/></svg></div>
+      <img width="880" height="440" src="../duo.webp" alt="" fetchpriority="high">
+      <div class="panel open" role="group" aria-labelledby="question">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#sun"/></svg>Question of the day</p>
+        <h2 id="question">What made you laugh the most today?</h2>
+        <div class="answers">
+          <div class="you">
+            <span><svg aria-hidden="true"><use href="#heart"/></svg>You</span>
+            <form hidden autocomplete="off">
+              <input id="answer" maxlength="80" enterkeyhint="send" aria-label="Your answer" placeholder="Type your answer…" required pattern=".*\S.*" title="Type an answer">
+              <button aria-label="Send answer"><svg aria-hidden="true"><use href="#plane"/></svg></button>
+            </form>
+            <p>Your dance this morning.</p>
+          </div>
+          <div class="partner">
+            <span><svg aria-hidden="true"><use href="#heart"/></svg>Partner</span>
+            <div class="secret" hidden><i></i><svg aria-hidden="true"><use href="#lock"/></svg></div>
+            <p>The cat doing yoga with us!</p>
+          </div>
+        </div>
+        <div class="status" role="status"></div>
+        <button class="reset" hidden><svg aria-hidden="true"><use href="#flip"/></svg>Try again</button>
       </div>
     </div>
-    <p class="kscore">80% match</p>
-    <p class="kcaps"><span>You both write</span><span>Four answers open</span><span>You mark each other</span><span>Your match appears</span></p>
-  </div>
-</section>
+  </section>
 
-<section aria-labelledby="fiyatlar">
-  <h2 id="fiyatlar" class="big">One payment, for both of you.</h2>
-  <p class="intro">Twinq is free. One of you gets Premium, both of you use it.</p>
-  <ul class="plans">
-    <li class="plan">
-      <h3>Monthly</h3>
-      <p class="price"><span class="per">billed every month</span></p>
-    </li>
-    <li class="plan best">
-      <h3>Yearly</h3>
-      <p class="price"><span class="per">billed every year</span></p>
-      <p class="trial">7-day free trial on the yearly plan for eligible accounts</p>
-      <p class="note">When the trial ends you are charged the yearly price; cancel at least 24 hours before it ends and you won’t be charged.</p>
-      <p class="note">Save 50% vs. monthly</p>
-    </li>
-    <li class="plan">
-      <h3>Lifetime</h3>
-      <p class="price"><span class="per">one-time payment</span></p>
-    </li>
-  </ul>
+  <section class="wrap decks" aria-labelledby="desteler">
+    <div class="deck-head">
+      <div>
+        <h2 id="desteler">Question decks</h2>
+        <p>7 decks, 7 topics. Flip a card to see a sample question.</p>
+      </div>
+      <div class="controls" hidden>
+        <button aria-label="Previous deck"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button aria-label="Next deck"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <ul class="rail">
+      <li style="--tone:#ffc174">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Free</span>
+          <span class="art" style="background-position:0% 0%"></span>
+          <strong>Daily</strong>
+          <span class="sample">What was the most beautiful thing you saw today?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#79e4c5">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Free</span>
+          <span class="art" style="background-position:33.333333333333336% 0%"></span>
+          <strong>Getting to Know</strong>
+          <span class="sample">What was your favorite game as a kid?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#ffadcc">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Free</span>
+          <span class="art" style="background-position:66.66666666666667% 0%"></span>
+          <strong>Fun</strong>
+          <span class="sample">If you had a superpower, which would it be?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#96b4ff">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Premium</span>
+          <span class="art" style="background-position:100% 0%"></span>
+          <strong>Deep</strong>
+          <span class="sample">What would you most want to change in life?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#c4a3ff">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Premium</span>
+          <span class="art" style="background-position:0% 100%"></span>
+          <strong>Future</strong>
+          <span class="sample">Where do you want to be in five years?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#ff94af">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Premium</span>
+          <span class="art" style="background-position:33.333333333333336% 100%"></span>
+          <strong>Romantic</strong>
+          <span class="sample">What did you feel when you first saw me?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+      <li style="--tone:#ff9d89">
+        <button class="deck" type="button" aria-expanded="false">
+          <span class="tier">Premium</span>
+          <span class="art" style="background-position:66.66666666666667% 100%"></span>
+          <strong>Long Distance</strong>
+          <span class="sample">When during the day do you miss me most?</span>
+          <svg aria-hidden="true"><use href="#flip"/></svg>
+        </button>
+      </li>
+    </ul>
+  </section>
 
-  <ul class="perks" aria-label="What Premium adds">
-    <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Deep, Future, Romantic and Long Distance decks</span></li>
-    <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Unlimited deck questions <small>(free: 3 a day)</small></span></li>
-    <li><svg aria-hidden="true"><use href="#tick"/></svg><span>Unlimited “How Well Do You Know Me?” <small>(free: 5 a day)</small></span></li>
-    <li><svg aria-hidden="true"><use href="#tick"/></svg><span>3 streak protections a month <small>(free: 1)</small></span></li>
-    <li><svg aria-hidden="true"><use href="#tick"/></svg><span>The same features in all three plans</span></li>
-  </ul>
+  <section class="wrap game" aria-labelledby="tanima">
+    <div>
+      <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Game mode</p>
+      <h2 id="tanima">How Well Do You <em>Know Me?</em></h2>
+      <p>Answer for yourself, then guess what your partner will say. Once you’re both done, rate each other’s guesses to see your match score.</p>
+      <strong>5 free questions a day.</strong>
+    </div>
+    <div class="quiz">
+      <span class="art"></span>
+      <p>Sample round · Guess your partner’s answer</p>
+      <h3>What’s your favorite season?</h3>
+      <div class="seasons" hidden>
+        <button aria-pressed="false">Spring</button>
+        <button aria-pressed="false">Summer</button>
+        <button aria-pressed="false">Autumn</button>
+        <button aria-pressed="false">Winter</button>
+      </div>
+      <p role="status"></p>
+    </div>
+  </section>
 
-  <details class="all">
-    <summary>All features</summary>
-    <table>
+  <section class="wrap pricing" aria-labelledby="fiyatlar">
+    <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Twinq Premium</p>
+    <h2 id="fiyatlar">One payment, <em>for both of you.</em></h2>
+    <p>The daily question, 3 decks and 5 “How Well Do You Know Me?” questions a day are free. No ads.</p>
+    <p>One Premium plan unlocks all 7 decks and unlimited questions for both of you.</p>
+    <ul class="plans">
+      <li>
+        <h3>Monthly</h3>
+        <b>49,99 TL</b><span> / month</span>
+      </li>
+      <li class="year">
+        <h3>Yearly</h3>
+        <b>299 TL</b><span> / year</span>
+        <strong>7-day free trial on the yearly plan (eligible accounts only)</strong>
+      </li>
+      <li>
+        <h3>Lifetime</h3>
+        <b>499 TL</b><span> one time</span>
+      </li>
+    </ul>
+    <p class="trial">You’ll be charged the yearly fee at the end of the trial unless you cancel at least 24 hours before it ends.</p>
+    <details class="all">
+      <summary>All features</summary>
+      <table>
       <colgroup><col><col class="c-free"><col class="c-prem"></colgroup>
       <thead>
         <tr>
           <th scope="col"><span class="sr">Feature</span></th>
           <th scope="col">Free</th>
-          <th scope="col">Premium<small>Monthly, yearly and lifetime: all the same</small></th>
+          <th scope="col">Premium</th>
         </tr>
       </thead>
       <tbody>
@@ -446,14 +291,12 @@
         <tr><th scope="row">Question of the day from premium decks too</th><td><svg class="dash" aria-hidden="true"><use href="#dash"/></svg><span class="sr">Not included</span></td><td><svg class="tick gold" aria-hidden="true"><use href="#tick"/></svg><span class="sr">Included</span></td></tr>
       </tbody>
     </table>
-  </details>
+    </details>
+  </section>
 
-  <p class="fine">Prices are shown in your local currency in the App Store. Subscriptions renew until canceled.</p>
-</section>
-
-<section aria-labelledby="sss">
-  <h2 id="sss">FAQ</h2>
-  <div class="faq">
+  <section class="wrap questions" aria-labelledby="sss">
+    <h2 id="sss">Frequently asked questions</h2>
+    <div class="faq">
     <details>
       <summary>Who can see my answers?</summary>
       <p>Only the partner you’re paired with, and only after they’ve answered the same question themselves (<a href="privacy.html">Privacy Policy</a>).</p>
@@ -471,19 +314,10 @@
       <p>Yes. Use Settings &gt; Delete my data to remove it permanently; the shared history is deleted for your partner too.</p>
     </details>
   </div>
-</section>
-
-<section class="cta" aria-labelledby="indir">
-  <h2 id="indir">Coming soon to your phone.</h2>
-  <ul class="stores" aria-label="Stores">
-    <li class="store"><strong>App Store</strong><span>Coming soon</span></li>
-    <li class="store"><strong>Google Play</strong><span>Coming soon</span></li>
-  </ul>
-</section>
-
+  </section>
 </main>
-
-<footer>
+<footer class="wrap">
+  <a class="brand" href="#top" aria-label="Twinq"><svg aria-hidden="true"><use href="#logo"/></svg><span>twin<b>q</b></span></a>
   <nav aria-label="Footer links">
     <a href="privacy.html">Privacy Policy</a>
     <a href="terms.html">Terms of Use</a>
@@ -495,176 +329,5 @@
   </nav>
   <p>© Twinq</p>
 </footer>
-
-</div>
-
-<script>
-(function () {
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var EASE = "cubic-bezier(.2,.8,.2,1)";
-
-  // 1) Canlı mini deneme. Yazılan metin yalnızca bu sayfada durur: ağ isteği yok, kayıt yok.
-  var TEXT = { empty: "You write first", placeholder: "Write your answer", opened: "You both answered.", partner: " Your partner: " };
-  var box = document.getElementById("try");
-  var halves = document.getElementById("halves");
-  var input = document.getElementById("try-input");
-  var mine = document.getElementById("try-mine");
-  var theirs = document.getElementById("try-theirs");
-  var status = document.getElementById("try-status");
-  var again = document.getElementById("try-again");
-
-  function lock() {
-    box.classList.remove("open");
-    input.value = "";
-    mine.textContent = "";
-    theirs.setAttribute("aria-hidden", "true");
-    again.hidden = true;
-    status.textContent = "";
-  }
-  lock();
-  // Geri gelince tarayıcının sakladığı metni de sil.
-  window.addEventListener("pageshow", function (e) { if (e.persisted) lock(); });
-
-  function send() {
-    var text = input.value.trim();
-    if (!text) {
-      input.value = "";
-      input.placeholder = TEXT.empty;
-      input.setAttribute("aria-invalid", "true");
-      status.textContent = TEXT.empty;
-      input.focus();
-      return;
-    }
-    var items = [].slice.call(halves.children);
-    var before = items.map(function (el) { return el.getBoundingClientRect(); });
-    var oldH = halves.offsetHeight;
-
-    mine.textContent = text;
-    box.classList.add("open");
-    theirs.removeAttribute("aria-hidden");
-    again.hidden = false;
-    status.textContent = TEXT.opened;
-    var extra = document.createElement("span");
-    extra.className = "sr";
-    extra.textContent = TEXT.partner + theirs.textContent;
-    status.appendChild(extra);
-    again.focus();
-
-    if (reduce.matches || !halves.animate) return;
-    // Kartlar eski yerinden yeni yerine kayar (önce kilit açılır).
-    halves.animate([{ height: oldH + "px" }, { height: halves.offsetHeight + "px" }], { duration: 500, delay: 200, easing: EASE, fill: "backwards" });
-    items.forEach(function (el, i) {
-      var a = before[i], b = el.getBoundingClientRect();
-      el.animate([
-        { transform: "translate(" + (a.left - b.left) + "px," + (a.top - b.top) + "px)", width: a.width + "px", height: a.height + "px" },
-        { transform: "none", width: b.width + "px", height: b.height + "px" }
-      ], { duration: 500, delay: 200, easing: EASE, fill: "backwards" });
-    });
-  }
-  document.getElementById("try-send").addEventListener("click", send);
-  input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
-  input.addEventListener("input", function () {
-    if (input.getAttribute("aria-invalid")) {
-      input.removeAttribute("aria-invalid");
-      input.placeholder = TEXT.placeholder;
-      status.textContent = "";
-    }
-  });
-  again.addEventListener("click", function () { lock(); input.focus(); });
-
-  // 2) Desteler: üst üste kartlar. Dokun, kaydır, düğmeler veya ok tuşları.
-  var stack = document.getElementById("stack");
-  var cards = [].slice.call(stack.querySelectorAll(".dcard"));
-  var count = document.getElementById("deck-count");
-  var live = document.getElementById("deck-live");
-  var n = cards.length, cur = 0, busy = false;
-  stack.tabIndex = 0;
-
-  function render(announce) {
-    cards.forEach(function (c, i) {
-      var pos = (i - cur + n) % n;
-      c.setAttribute("data-pos", Math.min(pos, 3));
-      c.style.zIndex = n - pos;
-      if (pos) c.setAttribute("aria-hidden", "true"); else c.removeAttribute("aria-hidden");
-    });
-    count.textContent = (cur + 1) + " / " + n;
-    if (announce) {
-      var c = cards[cur];
-      live.textContent = c.querySelector(".dmeta").textContent.replace(/(Free|Premium)$/, ", $1") + ". " + c.querySelector(".dq").textContent;
-    }
-  }
-  function go(step, dx) {
-    if (busy) return;
-    var top = cards[cur];
-    cur = (cur + step + n) % n;
-    if (reduce.matches || !top.animate) { render(true); return; }
-    if (step > 0) {
-      // Üstteki kart kaydığı yöne uçar, sonra destenin altına geçer.
-      busy = true;
-      var dir = dx > 0 ? 1 : -1;
-      var anim = top.animate([
-        { transform: "translateX(" + (dx || 0) + "px) rotate(" + (dx || 0) / 20 + "deg)", opacity: 1 },
-        { transform: "translateX(" + dir * 115 + "%) rotate(" + dir * 8 + "deg)", opacity: 0 }
-      ], { duration: 260, easing: "ease-in", fill: "forwards" });
-      anim.onfinish = function () {
-        // Görünmezken alta geçer: geçişsiz yerleştir, sonra uçuşu kaldır.
-        top.style.transition = "none";
-        top.style.transform = "";
-        render(true);
-        void top.offsetWidth;
-        anim.cancel();
-        top.style.transition = "";
-        busy = false;
-      };
-    } else {
-      render(true);
-      cards[cur].animate([{ transform: "translateX(-40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: EASE });
-    }
-  }
-  document.getElementById("deck-prev").addEventListener("click", function () { go(-1); });
-  document.getElementById("deck-next").addEventListener("click", function () { go(1); });
-  stack.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") { e.preventDefault(); go(1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-  });
-
-  var startX = null, dx = 0;
-  stack.addEventListener("pointerdown", function (e) {
-    if (busy || (e.pointerType === "mouse" && e.button !== 0)) return;
-    startX = e.clientX; dx = 0;
-  });
-  stack.addEventListener("pointermove", function (e) {
-    if (startX === null) return;
-    dx = e.clientX - startX;
-    if (Math.abs(dx) > 6 && !reduce.matches) {
-      cards[cur].style.transition = "none";
-      cards[cur].style.transform = "translateX(" + dx + "px) rotate(" + dx / 20 + "deg)";
-    }
-  });
-  function reset() { cards[cur].style.transition = ""; cards[cur].style.transform = ""; }
-  function release() {
-    if (startX === null) return;
-    var moved = dx;
-    startX = null;
-    if (Math.abs(moved) > 60) { cards[cur].style.transition = ""; go(1, moved); }
-    else { reset(); if (Math.abs(moved) <= 6) go(1); }
-  }
-  stack.addEventListener("pointerup", release);
-  stack.addEventListener("pointercancel", function () { startX = null; reset(); });
-  render(false);
-
-  // 3) Beni Ne Kadar Tanıyorsun?: ekrana ilk girişte bir kez oynar; hareketi azalt açıksa son kare kalır.
-  var know = document.getElementById("know");
-  if (!reduce.matches && "IntersectionObserver" in window) {
-    know.classList.add("know-anim", "paused");
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      know.classList.remove("paused");
-      io.disconnect();
-    }, { threshold: 0.5 });
-    io.observe(know);
-  }
-})();
-</script>
 </body>
 </html>
