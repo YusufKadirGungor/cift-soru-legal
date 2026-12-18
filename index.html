@@ -133,7 +133,7 @@
           <div class="partner">
             <span><svg aria-hidden="true"><use href="#heart"/></svg>Partnerin</span>
             <div class="secret" hidden><i></i><svg aria-hidden="true"><use href="#lock"/></svg></div>
-            <p>İlk mesajını 20 dakika düşünüp yazmıştım.</p>
+            <p>İlk buluşmamızdan sonra annemi arayıp seni anlattım.</p>
           </div>
         </div>
         <div class="status" role="status"></div>
@@ -224,20 +224,35 @@
     <div>
       <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Oyun modu</p>
       <h2 id="tanima-title">Beni Ne Kadar <em>Tanıyorsun?</em></h2>
-      <p>Kendi cevabını yaz, partnerinin cevabını tahmin et. İkiniz de bitirince tahminlerinizi puanlayın ve uyumunuzu görün.</p>
+      <ol class="game-steps">
+        <li>Soruya kendi cevabını yaz.</li>
+        <li>Partnerinin ne yazdığını tahmin et.</li>
+        <li>Cevaplar açılınca birbirinizin tahminini Doğru / Yakın / Yanlış diye işaretleyin.</li>
+      </ol>
       <strong>Günde 5 soru ücretsiz.</strong>
     </div>
     <div class="quiz">
       <span class="art"></span>
-      <p>Örnek tur · Partnerinin cevabını tahmin et</p>
-      <h3>En sevdiğin mevsim hangisi?</h3>
-      <div class="seasons" hidden>
+      <p>Örnek tur · Tek tahmin hakkın var</p>
+      <h3 id="season-question">En sevdiğin mevsim hangisi?</h3>
+      <p id="season-hint">Diyelim ki “İlkbahar” yazdın. Partnerin ne yazdı?</p>
+      <div class="seasons" role="group" aria-labelledby="season-question season-hint" hidden>
         <button aria-pressed="false">İlkbahar</button>
-        <button aria-pressed="false">Yaz</button>
+        <button aria-pressed="false" data-correct>Yaz</button>
         <button aria-pressed="false">Sonbahar</button>
         <button aria-pressed="false">Kış</button>
       </div>
-      <p role="status"></p>
+      <div class="round-result" hidden>
+        <div role="status" tabindex="-1" aria-atomic="true">
+          <p class="verdict"></p>
+          <dl>
+            <div><dt>Senin tahminin</dt><dd><span class="guess"></span> · <b class="mark"></b></dd></div>
+            <div><dt>Partnerinin tahmini</dt><dd>İlkbahar · <b>Doğru</b></dd></div>
+          </dl>
+          <p class="match"></p>
+        </div>
+        <button class="reset replay"><svg aria-hidden="true"><use href="#flip"/></svg>Tekrar oyna</button>
+      </div>
     </div>
   </section>
 

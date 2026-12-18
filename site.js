@@ -95,16 +95,47 @@ decks.forEach((card, index) => {
   });
 });
 
-const seasons = document.querySelector('.seasons');
-const result = document.querySelector('.quiz [role=status]');
-seasons.hidden = false;
-const options = [...seasons.querySelectorAll('button')];
+const quiz = document.querySelector('.quiz');
+const seasons = quiz.querySelector('.seasons');
+const options = seasons.querySelectorAll('button');
+const result = quiz.querySelector('.round-result');
+const replay = result.querySelector('.replay');
+
+function resetQuiz() {
+  result.hidden = true;
+  options.forEach((button) => {
+    button.disabled = false;
+    button.setAttribute('aria-pressed', 'false');
+  });
+}
+
 options.forEach((choice) => {
   choice.addEventListener('click', () => {
-    options.forEach((button) => button.setAttribute('aria-pressed', String(button === choice)));
-    const correct = choice === options[1];
-    const tr = correct ? 'Bildin! Partnerin de yazı seçti.' : 'Partnerin yazı seçti. Tekrar dene!';
-    const eng = correct ? 'You got it! Your partner chose summer too.' : 'Your partner chose summer. Try again!';
-    result.textContent = en ? eng : tr;
+    if (choice.disabled) return;
+    choice.setAttribute('aria-pressed', 'true');
+    options.forEach((button) => { button.disabled = true; });
+
+    const correct = choice.hasAttribute('data-correct');
+    const tr = correct ? 'Bildin!' : "Bilemedin — partnerin 'Yaz' yazmıştı.";
+    const eng = correct ? 'You got it!' : 'Not quite — your partner wrote “Summer.”';
+    result.querySelector('.verdict').textContent = en ? eng : tr;
+    result.querySelector('.guess').textContent = choice.textContent;
+    result.querySelector('.mark').textContent = en
+      ? (correct ? 'Right' : 'Wrong')
+      : (correct ? 'Doğru' : 'Yanlış');
+    // In this sample the partner correctly guessed Spring, worth half the score.
+    const percent = correct ? 100 : 50;
+    result.querySelector('.match').textContent = en ? `${percent}% match` : `Uyumunuz %${percent}`;
+    result.hidden = false;
+    result.querySelector('[role=status]').focus({ preventScroll: true });
+    result.scrollIntoView({ block: 'nearest' });
   });
 });
+
+replay.addEventListener('click', () => {
+  resetQuiz();
+  options[0].focus();
+});
+seasons.hidden = false;
+resetQuiz();
+window.addEventListener('pageshow', resetQuiz);

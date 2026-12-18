@@ -178,7 +178,7 @@ form button:hover { background: #ffce90 }
 .controls { gap: 10px }
 .controls button { display: grid; border: 1px solid #ffffff45; background: #ffffff08 }
 .controls button:first-child { transform: rotate(180deg) }
-.controls button:enabled:hover, .seasons button:hover { background: #ffffff19 }
+.controls button:enabled:hover, .seasons button:enabled:hover { background: #ffffff19 }
 .controls button:disabled { color: #93829d; border-color: var(--line) }
 .rail {
   display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 18px) / 4);
@@ -209,7 +209,9 @@ form button:hover { background: #ffce90 }
   display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8%; margin-block: 120px;
 }
 .game h2 { margin: 14px 0 24px }
-.game h2 + p { font-size: 18px; max-width: 445px }
+.game-steps { margin: 0; padding-left: 1.5em; font-size: 18px; max-width: 445px; text-align: left }
+.game-steps li + li { margin-top: 8px }
+.game-steps li::marker { content: counter(list-item) ")  "; color: var(--lilac); font-weight: 800 }
 .game strong { display: inline-block; color: var(--orange); margin-top: 14px }
 .quiz {
   padding: 24px 30px; text-align: center; border: 1px solid var(--line); border-radius: 32px;
@@ -217,11 +219,22 @@ form button:hover { background: #ffce90 }
 }
 .quiz .art { margin: -8px auto 6px; width: 112px; transform: rotate(-12deg) }
 .quiz p { font-size: 14px }
-.quiz h3 { margin-block: 10px 22px; line-height: 1.2 }
+.quiz h3 { margin-block: 10px; line-height: 1.2 }
+#season-hint { margin-bottom: 18px; text-wrap: balance }
 .seasons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
 .seasons button { font-weight: 600; border: 1px solid #ffffff4d; border-radius: 16px; padding: 12px }
-.seasons [aria-pressed=true], .seasons [aria-pressed=true]:hover { background: var(--orange); color: var(--bg) }
-.quiz [role=status] { margin-top: 14px; min-height: 24px; color: var(--lilac); font-weight: 700 }
+.seasons [aria-pressed=true] { background: var(--orange); color: var(--bg) }
+.seasons [aria-pressed=false]:disabled { color: var(--soft); border-color: var(--line) }
+.round-result { margin-top: 18px; scroll-margin-bottom: 32px }
+.round-result [role=status] { border-radius: 8px }
+.quiz .verdict { font-weight: 700; font-size: 16px; text-wrap: balance }
+.round-result dl { display: grid; grid-template-columns: 1fr 1fr; margin: 14px 0; font-size: 14px }
+.round-result dl > div + div { border-left: 1px solid var(--line) }
+.round-result dt { font-size: 13px; color: var(--soft) }
+.round-result dd { margin: 2px 0 0 }
+.round-result b { color: var(--lilac) }
+.quiz .match { font: 700 24px/1.2 var(--display); color: var(--orange) }
+.replay { display: inline-flex; align-items: center }
 
 /* Premium */
 .pricing { text-align: center; border-block: 1px solid var(--line); padding-block: 90px }
@@ -320,7 +333,7 @@ footer .brand svg { width: 40px; margin-right: 0 }
   .questions, .game { grid-template-columns: 100%; gap: 28px; margin-block: 70px }
   .game { text-align: center }
   .game .eyebrow { justify-content: center }
-  .game h2 + p, .quiz { max-width: 500px; margin-inline: auto; width: 100% }
+  .game-steps, .quiz { max-width: 500px; margin-inline: auto; width: 100% }
   .pricing { padding-block: 62px }
   .plans { grid-template-columns: 1fr; max-width: 500px; margin: 32px auto 18px }
   .plans li { padding: 24px }
@@ -367,7 +380,7 @@ footer .brand svg { width: 40px; margin-right: 0 }
   .controls button { width: 42px; height: 42px }
   .rail { grid-auto-columns: 73%; gap: 14px }
   .deck { min-height: 252px }
-  .game h2 + p, .pricing > p:not(.eyebrow) { font-size: 16px }
+  .game-steps, .pricing > p:not(.eyebrow) { font-size: 16px }
   .questions, .game { margin-block: 58px }
   .quiz, .all { padding-inline: 12px }
   .seasons { gap: 8px }

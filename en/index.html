@@ -133,7 +133,7 @@
           <div class="partner">
             <span><svg aria-hidden="true"><use href="#heart"/></svg>Partner</span>
             <div class="secret" hidden><i></i><svg aria-hidden="true"><use href="#lock"/></svg></div>
-            <p>I spent 20 minutes writing my first message to you.</p>
+            <p>After our first date, I called my mom and told her all about you.</p>
           </div>
         </div>
         <div class="status" role="status"></div>
@@ -224,20 +224,35 @@
     <div>
       <p class="eyebrow"><svg aria-hidden="true"><use href="#spark"/></svg>Game mode</p>
       <h2 id="tanima-title">How Well Do You <em>Know Me?</em></h2>
-      <p>Answer for yourself, then guess what your partner will say. Once you’re both done, rate each other’s guesses to see your match score.</p>
+      <ol class="game-steps">
+        <li>Write your own answer to the question.</li>
+        <li>Guess what your partner wrote.</li>
+        <li>When the answers are revealed, mark each other’s guesses as Right, Close or Wrong.</li>
+      </ol>
       <strong>5 free questions a day.</strong>
     </div>
     <div class="quiz">
       <span class="art"></span>
-      <p>Sample round · Guess your partner’s answer</p>
-      <h3>What’s your favorite season?</h3>
-      <div class="seasons" hidden>
+      <p>Sample round · You get one guess</p>
+      <h3 id="season-question">What’s your favorite season?</h3>
+      <p id="season-hint">Say you wrote “Spring.” What did your partner write?</p>
+      <div class="seasons" role="group" aria-labelledby="season-question season-hint" hidden>
         <button aria-pressed="false">Spring</button>
-        <button aria-pressed="false">Summer</button>
+        <button aria-pressed="false" data-correct>Summer</button>
         <button aria-pressed="false">Autumn</button>
         <button aria-pressed="false">Winter</button>
       </div>
-      <p role="status"></p>
+      <div class="round-result" hidden>
+        <div role="status" tabindex="-1" aria-atomic="true">
+          <p class="verdict"></p>
+          <dl>
+            <div><dt>Your guess</dt><dd><span class="guess"></span> · <b class="mark"></b></dd></div>
+            <div><dt>Your partner’s guess</dt><dd>Spring · <b>Right</b></dd></div>
+          </dl>
+          <p class="match"></p>
+        </div>
+        <button class="reset replay"><svg aria-hidden="true"><use href="#flip"/></svg>Play again</button>
+      </div>
     </div>
   </section>
 
