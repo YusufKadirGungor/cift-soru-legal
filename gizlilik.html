@@ -70,14 +70,31 @@
 <p>Yalnızca açıkça izin verirseniz uygulamayı geliştirmek için kendi sunucumuzda (Supabase) <strong>anonim olay sayıları</strong> tutarız. Bu sayılar için üçüncü taraf analiz aracı (ör. Firebase, Mixpanel) kullanmayız. Toplanan olaylar: uygulama açıldı, tanıtım bitti, davet kodu oluşturuldu, bağlanma isteği gönderildi, eşleşildi, ilk soru cevaplandı, bugünün sorusu cevaplandı, &quot;Beni Ne Kadar Tanıyorsun?&quot; turu oynandı, günlük sınıra ulaşıldı, ödeme ekranı görüldü (nereden açıldığı), satın alma yapıldı (hangi paket), satın alımlar geri yüklendi, hatırlatma açıldı, paylaşım kartı paylaşıldı, &quot;Verilerimi sil&quot; kullanıldı, uygulama hatalarının türü (içerik olmadan).</p>
 <p>Her olayla birlikte yalnızca <strong>gün</strong> (saat yok), uygulama sürümü, platform (iOS/Android) ve uygulama dili (tr/en) kaydedilir. Olaylar <strong>kullanıcı kimliği, çift kimliği, cihaz kimliği veya IP adresiyle birlikte saklanmaz</strong>; cevaplarınız, adınız veya yazdığınız hiçbir metin olaylara girmez. Bu sayıları toplam olarak inceleriz. (Sunucu sağlayıcısının 1.8'deki teknik kayıtları bundan ayrıdır.) Kötüye kullanımı önlemek için gönderim sınırı uygulanır. Bunun için dakikalık bir sayaç tutulur: kimliğiniz açık olarak değil, o dakikaya özel bir özet (karma) olarak yazılır. Sayaç kısa süreli tasarlanmıştır; eski sayaçlar sunucuya sonraki bir olay kaydı geldiğinde silinir.</p>
 <p>Ölçüm <strong>isteğe bağlıdır ve varsayılan olarak kapalıdır</strong>. Tanıtımın sonunda “Evet” ile izin verebilir veya “Hayır” ile reddedebilirsiniz. Seçiminiz telefonunuzda saklanır. İzin vermediğinizde veya tercihiniz okunamadığında açılış ve hata olayları dahil hiçbir ölçüm verisi gönderilmez. Reddederseniz bekleyen olaylar silinir. <strong>Ayarlar &gt; Anonim kullanım verisi gönder</strong> anahtarıyla istediğiniz zaman izin verebilir veya izninizi geri çekebilirsiniz.</p>
-<h2>2. Verileri neden işliyoruz?</h2>
+<h2>2. Veri toplama yöntemleri, işleme amaçları ve hukuki sebepler</h2>
+<h3>Sözleşmenin kurulması veya ifası (KVKK m. 5/2-c)</h3>
+<p>Talep ettiğiniz hizmet için gerekli olan aşağıdaki verileri elektronik ortamda otomatik olarak işleriz.</p>
 <ul>
-  <li>Günün sorusunu, cevapları ve seriyi göstermek (sözleşmenin ifası),</li>
-  <li>İki telefonu eşleştirmek ve cevapları yalnızca partnerinize göstermek,</li>
-  <li>Premium özellikleri açmak, premium'u eşleştiğiniz partnerinizle paylaşmak ve satın alımları geri yüklemek,</li>
-  <li>Çiftin gününü aynı anda değiştirmek (saat dilimi adı),</li>
-  <li>Yalnızca açık rızanızla uygulamayı geliştirmek için anonim kullanım sayılarını incelemek,</li>
-  <li>Kötüye kullanımı (ör. kod tahmini) önlemek ve hizmetin güvenliğini sağlamak (meşru menfaat).</li>
+  <li><strong>Anonim kimlik (1.1).</strong> Sunucu, eşleşmenizi ve cevaplarınızı size bağlamak için ilk açılışta bu kimliği oluşturur.</li>
+  <li><strong>Cevaplar ve tahminler (1.2).</strong> Uygulama, yazdıklarınızı ikiniz de cevaplayınca göstermek üzere kaydeder. Tek telefon modunda metinler cihazda kalır.</li>
+  <li><strong>Eşleşme bilgileri (1.3).</strong> İki telefonu eşleştirmek için sunucu, uygulamadaki işlemlerinizden davet kodunu, bağlanma isteğini ve eşleşme kaydını oluşturur.</li>
+  <li><strong>Ad ve ilişki tercihleri (1.4).</strong> Uygulama, isteğe bağlı olarak yazdığınız adı göstermek için kaydeder. Uygulamada seçtiğiniz ilişki aşamasına ve uzak mesafe ayarına göre soruları belirler.</li>
+  <li><strong>Satın alma kayıtları ve Premium durumu (1.5).</strong> Erişimi açmak, paylaşmak ve geri yüklemek için mağaza işlem bilgilerini RevenueCat üzerinden alırız.</li>
+  <li><strong>Bildirim adresi (1.6).</strong> Uygulama, “Partnerin cevapladı” bildirimini göndermek için Expo bildirim adresini yalnızca bu özelliği açarsanız alır.</li>
+  <li><strong>Saat dilimi (1.7).</strong> Uygulama, günlük soruyu ve seriyi zamanında yenilemek için saat dilimi adını telefonunuzdan okur.</li>
+</ul>
+<h3>Meşru menfaat (KVKK m. 5/2-f)</h3>
+<p>Bu sebebe yalnızca işlemenin aşağıdaki amaçlar için zorunlu olduğu ve temel hak ve özgürlüklerinize zarar vermediği ölçüde dayanırız.</p>
+<ul>
+  <li><strong>Hatalı kod denemeleri ve engeller (1.3).</strong> Sunucu, kod tahminini ve istenmeyen eşleşmeleri önlemek için yanlış kod girildiğinde veya eşleşme sonlandırıldığında otomatik kayıt oluşturur.</li>
+  <li><strong>Şikâyetler (1.3).</strong> Şikâyeti incelemek ve kötüye kullanımı önlemek için e-posta adresinizi ve mesajınızı yalnızca taslağı gönderdiğinizde e-posta sistemi üzerinden otomatik olarak alırız.</li>
+  <li><strong>Satın alma eğilimleri (1.5).</strong> Paketlere olan talebi değerlendirmek için mağazalardan otomatik gelen kayıtları RevenueCat grafiklerinde toplu olarak inceleriz.</li>
+  <li><strong>Teknik kayıtlar (1.8).</strong> Sağlayıcımız güvenlik için bağlantı sırasında IP adresini ve zamanı otomatik olarak kaydedebilir.</li>
+  <li><strong>Gönderim sayacı (1.9).</strong> Aşırı gönderimi önlemek için sunucu, ölçüm olayı geldiğinde kimliğinizin dakikaya özgü özetini otomatik olarak oluşturur.</li>
+  <li><strong>Ölçüm tercihi (1.9).</strong> Uygulama, izin veya ret seçiminize uymak için tercihinizi telefonunuzda otomatik olarak saklar.</li>
+</ul>
+<h3>Açık rıza (KVKK m. 5/1)</h3>
+<ul>
+  <li><strong>Anonim kullanım ölçümü (1.9).</strong> Uygulamayı geliştirmek için olay sayılarını, günü, uygulama sürümünü, platformu ve dili yalnızca açık rızanızla uygulama üzerinden otomatik olarak toplarız. Rızanızı Ayarlar’dan istediğiniz zaman geri çekebilirsiniz.</li>
 </ul>
 <p>Verilerinizi <strong>satmayız, reklam için kullanmayız ve üçüncü kişilerle pazarlama amacıyla paylaşmayız.</strong></p>
 <h2>3. Hizmet sağlayıcılar ve yurt dışına aktarım</h2>

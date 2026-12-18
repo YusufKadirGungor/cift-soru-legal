@@ -70,14 +70,31 @@
 <p>With your explicit consent, we collect <strong>anonymous event counts</strong> on our own server (Supabase). We use these counts to improve the App. We do not use third-party analytics tools such as Firebase or Mixpanel for these counts. The events collected are: app opened, intro finished, invite code created, connection request sent, paired, first question answered, today&apos;s question answered, a &quot;How Well Do You Know Me?&quot; round played, daily limit reached, payment screen viewed (where it was opened from), purchase made (which plan), purchases restored, reminder turned on, share card shared, &quot;Delete my data&quot; used, and the type of app errors (without any content).</p>
 <p>Each event is stored only with the <strong>day</strong> (no time), app version, platform (iOS/Android) and app language (tr/en). Events are <strong>not stored with a user ID, couple ID, device ID or IP address</strong>; your answers, your name or anything you type never go into events. We look at these counts as totals. (The hosting provider's technical logs in 1.8 are separate.) A sending limit is applied to prevent abuse. It uses a per-minute counter in which your ID is not written in plain form, only as a digest (hash) specific to that minute. The counter is meant to be short-lived; old counters are deleted when the server receives a later event.</p>
 <p>Analytics are <strong>optional and off by default</strong>. At the end of the intro, choose “Yes” to allow them or “No” to decline. Your choice is stored on your phone. Without permission, or if your choice cannot be read, no analytics events are sent, including app opens and errors. Declining discards any queued events. You can give or withdraw consent at any time in <strong>Settings &gt; Send anonymous usage data</strong>.</p>
-<h2>2. Why we process data</h2>
+<h2>2. How we collect data, why we use it and our legal bases</h2>
+<h3>Entering into or performing a contract (KVKK Article 5(2)(c))</h3>
+<p>We automatically process the following data electronically as needed to provide the service you request.</p>
 <ul>
-  <li>To show the question of the day, answers and streak (performance of the service),</li>
-  <li>To pair two phones and show answers only to your partner,</li>
-  <li>To unlock premium features, share premium with your paired partner and restore purchases,</li>
-  <li>To change the couple&apos;s day at the same moment (time zone name),</li>
-  <li>To analyze anonymous usage counts to improve the App, only with your explicit consent,</li>
-  <li>To prevent abuse (such as code guessing) and keep the service secure (legitimate interest).</li>
+  <li><strong>Anonymous ID (1.1).</strong> The server creates this ID when you first open the App to link your pairing and answers to you.</li>
+  <li><strong>Answers and guesses (1.2).</strong> The App saves what you type to reveal both answers once you have both replied. In single-phone mode, the text stays on your device.</li>
+  <li><strong>Pairing information (1.3).</strong> To connect your phones, the server generates the invite code, pairing request and pairing record from your actions in the App.</li>
+  <li><strong>Name and relationship preferences (1.4).</strong> The App saves the optional name you enter for display and uses your relationship stage and long-distance selections to tailor your questions.</li>
+  <li><strong>Purchases and Premium status (1.5).</strong> We receive store transaction details through RevenueCat to activate, share and restore access.</li>
+  <li><strong>Notification address (1.6).</strong> The App obtains the Expo push token to send the “Your partner answered” notification only if you enable it.</li>
+  <li><strong>Time zone (1.7).</strong> The App reads the time zone name from your phone to update the daily question and streak at the right time.</li>
+</ul>
+<h3>Legitimate interests (KVKK Article 5(2)(f))</h3>
+<p>We rely on this basis only where processing is necessary for the purposes below and does not harm your fundamental rights and freedoms.</p>
+<ul>
+  <li><strong>Wrong code attempts and blocks (1.3).</strong> The server automatically creates a record when someone enters an incorrect code or ends a pairing to prevent code guessing and unwanted pairings.</li>
+  <li><strong>Reports (1.3).</strong> Our email system automatically receives your email address and message only if you send the draft. We use them to review the report and prevent abuse.</li>
+  <li><strong>Purchase trends (1.5).</strong> To assess demand for each plan, we review aggregate charts in RevenueCat based on records received automatically from the stores.</li>
+  <li><strong>Technical logs (1.8).</strong> For security, our provider may automatically log the IP address and time of a connection.</li>
+  <li><strong>Submission counter (1.9).</strong> To limit excessive submissions, the server automatically generates a minute-specific hash of your ID when it receives an analytics event.</li>
+  <li><strong>Analytics preference (1.9).</strong> The App automatically saves your choice on your phone so it can respect your decision to allow or decline analytics.</li>
+</ul>
+<h3>Explicit consent (KVKK Article 5(1))</h3>
+<ul>
+  <li><strong>Anonymous usage analytics (1.9).</strong> With your explicit consent, we automatically collect event counts, day, app version, platform and language through the App to improve it. You can withdraw consent at any time in Settings.</li>
 </ul>
 <p>We <strong>do not sell your data, use it for advertising, or share it with third parties for marketing.</strong></p>
 <h2>3. Service providers and transfers abroad</h2>
